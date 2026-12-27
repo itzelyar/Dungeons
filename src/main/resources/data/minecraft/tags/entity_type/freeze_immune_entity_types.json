@@ -1,5 +1,8 @@
 {
   "values": [
-    "dungeons:frost_giant"
+    "dungeons:frost_giant",
+    "dungeons:ice_hound",
+    "dungeons:frost_witch",
+    "dungeons:shard_golem"
   ]
 }

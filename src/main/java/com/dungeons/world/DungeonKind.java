@@ -5,7 +5,6 @@ import com.dungeons.entity.DungeonBoss;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -15,11 +14,11 @@ import java.util.function.Supplier;
 /** The three dungeons: what they are built of, and who lives there. */
 public enum DungeonKind {
     CRYPT("stone_bricks", "deepslate_tiles", "chiseled_stone_bricks", "bone_block", "ochre_froglight", "cracked_stone_bricks", "cracked_deepslate_tiles", "stone_brick_slab", "pointed_dripstone", 0xE8E0C0,
-            () -> List.of(EntityTypes.SKELETON, EntityTypes.ZOMBIE, EntityTypes.SPIDER, EntityTypes.ZOMBIE), () -> Dungeons.BONE_KING.get()),
+            () -> List.of(Dungeons.GRAVE_CRAWLER.get(), Dungeons.SHADE.get(), Dungeons.SOUL_PRIEST.get()), () -> Dungeons.BONE_KING.get()),
     FROZEN("packed_ice", "polished_diorite", "quartz_bricks", "blue_ice", "sea_lantern", "light_blue_concrete", "light_blue_stained_glass", "polished_diorite_slab", "pointed_dripstone", 0x9FE4FF,
-            () -> List.of(EntityTypes.STRAY, EntityTypes.ZOMBIE, EntityTypes.STRAY, EntityTypes.CAVE_SPIDER), () -> Dungeons.FROST_GIANT.get()),
+            () -> List.of(Dungeons.ICE_HOUND.get(), Dungeons.FROST_WITCH.get(), Dungeons.SHARD_GOLEM.get()), () -> Dungeons.FROST_GIANT.get()),
     FORGE("polished_blackstone_bricks", "nether_bricks", "chiseled_polished_blackstone", "polished_basalt", "shroomlight", "cracked_polished_blackstone_bricks", "cracked_nether_bricks", "polished_blackstone_brick_slab", "magma_block", 0xFF8A30,
-            () -> List.of(EntityTypes.HUSK, EntityTypes.BLAZE, EntityTypes.WITHER_SKELETON, EntityTypes.HUSK), () -> Dungeons.FORGE_GOLEM.get());
+            () -> List.of(Dungeons.ASH_BOMBER.get(), Dungeons.LIVING_FLAME.get(), Dungeons.CHAIN_WARDEN.get()), () -> Dungeons.FORGE_GOLEM.get());
 
     private final String wall, floor, accent, pillar, light, weak, falling, slab, pit;
     public final int color;
@@ -81,6 +80,7 @@ public enum DungeonKind {
         };
     }
 
+    /** Three different mobs, each with its own ability. */
     public List<EntityType<?>> mobs() { return this.mobs.get(); }
 
     public EntityType<? extends DungeonBoss> boss() { return this.boss.get(); }

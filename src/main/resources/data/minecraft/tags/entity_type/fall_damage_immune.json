@@ -2,6 +2,8 @@
   "values": [
     "dungeons:frost_giant",
     "dungeons:forge_golem",
-    "dungeons:bone_king"
+    "dungeons:bone_king",
+    "dungeons:grave_crawler",
+    "dungeons:ice_hound"
   ]
 }

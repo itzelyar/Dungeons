@@ -17,10 +17,10 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.LightCoordsUtil;
 
-/** A bone, a big piece of ice or a ball of fire that turns in the air. */
+/** Everything that flies turns in the air. */
 public class ShotRenderer extends EntityRenderer<Shot, ShotRenderer.State> {
-    static final ModelLayerLocation[] LAYERS = {layer("shot_bone"), layer("shot_ice"), layer("shot_fire")};
-    private static final Identifier[] TEXTURES = {texture("shot_bone"), texture("shot_ice"), texture("shot_fire")};
+    static final ModelLayerLocation[] LAYERS = {layer("shot_bone"), layer("shot_ice"), layer("shot_fire"), layer("shot_bomb"), layer("shot_soul"), layer("shot_shard")};
+    private static final Identifier[] TEXTURES = {texture("shot_bone"), texture("shot_ice"), texture("shot_fire"), texture("shot_bomb"), texture("shot_soul"), texture("shot_shard")};
 
     private static ModelLayerLocation layer(String name) { return new ModelLayerLocation(Dungeons.id(name), "main"); }
 
@@ -34,11 +34,11 @@ public class ShotRenderer extends EntityRenderer<Shot, ShotRenderer.State> {
         private ShotModel(ModelPart root) { super(root); }
     }
 
-    private final ShotModel[] models = new ShotModel[3];
+    private final ShotModel[] models = new ShotModel[LAYERS.length];
 
     public ShotRenderer(EntityRendererProvider.Context context) {
         super(context);
-        for (int i = 0; i < 3; i++) this.models[i] = new ShotModel(context.bakeLayer(LAYERS[i]));
+        for (int i = 0; i < LAYERS.length; i++) this.models[i] = new ShotModel(context.bakeLayer(LAYERS[i]));
         this.shadowRadius = 0.25F;
     }
 
@@ -48,7 +48,7 @@ public class ShotRenderer extends EntityRenderer<Shot, ShotRenderer.State> {
     @Override
     public void extractRenderState(Shot shot, State state, float partialTick) {
         super.extractRenderState(shot, state, partialTick);
-        state.kind = Math.clamp(shot.getKind(), 0, 2);
+        state.kind = Math.clamp(shot.getKind(), 0, LAYERS.length - 1);
     }
 
     @Override
@@ -58,7 +58,7 @@ public class ShotRenderer extends EntityRenderer<Shot, ShotRenderer.State> {
         poseStack.mulPose(Axis.YP.rotationDegrees(state.ageInTicks * (state.kind == Shot.BONE ? 40.0F : 14.0F)));
         poseStack.mulPose(Axis.XP.rotationDegrees(state.ageInTicks * (state.kind == Shot.BONE ? 0.0F : 11.0F)));
         ShotModel model = this.models[state.kind];
-        boolean fire = state.kind == Shot.FIRE;
+        boolean fire = state.kind == Shot.FIRE || state.kind == Shot.SOUL;
         collector.submitModel(model, state, poseStack, RenderTypes.entityCutout(TEXTURES[state.kind]), fire ? LightCoordsUtil.FULL_BRIGHT : state.lightCoords, OverlayTexture.NO_OVERLAY, state.outlineColor, null);
         poseStack.popPose();
         super.submit(state, poseStack, collector, camera);

@@ -7,10 +7,11 @@ import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
 
-/** The model of the guard and the three bosses. They have the same parts, only the shapes are different. */
+/** The model of the bosses and of all mobs with two arms and two legs. They have the same parts, only the shapes are different. */
 public class MobModel extends EntityModel<MobState> {
     public enum Kind {
-        GUARD(1.0F), BONE_KING(0.9F), FROST_GIANT(0.6F), FORGE_GOLEM(0.6F);
+        GUARD(1.0F), BONE_KING(0.9F), FROST_GIANT(0.6F), FORGE_GOLEM(0.6F),
+        GRAVE_CRAWLER(1.0F), SOUL_PRIEST(0.5F), SHADE(0.8F), FROST_WITCH(0.6F), SHARD_GOLEM(0.7F), ASH_BOMBER(1.1F), CHAIN_WARDEN(0.7F), LIVING_FLAME(0.9F);
 
         final ModelLayerLocation layer = new ModelLayerLocation(Dungeons.id(this.name().toLowerCase(java.util.Locale.ROOT)), "main");
         /** How far the arms and legs swing. */
@@ -57,6 +58,8 @@ public class MobModel extends EntityModel<MobState> {
                 yield switch (this.kind) {
                     case GUARD -> new float[] {-0.3F + walk * 0.6F, 0.0F, 0.1F, -0.7F, 0.7F, 0.0F, 0.05F, 0.0F, 0.0F, 0.0F, 0.0F};
                     case BONE_KING -> new float[] {-1.0F + breathe, 0.15F, 0.1F, -walk, 0.0F, -0.08F - breathe, 0.05F, 0.0F, 0.0F, 0.0F, 0.0F};
+                    case SOUL_PRIEST -> new float[] {-0.9F + breathe, -0.2F, 0.0F, -0.9F - breathe, 0.2F, 0.0F, 0.1F, 0.0F, 0.0F, 0.0F, breathe * 25.0F};
+                    case GRAVE_CRAWLER -> new float[] {-0.9F + walk, 0.0F, 0.1F, -0.9F - walk, 0.0F, -0.1F, 0.45F, 0.0F, -0.1F, 0.0F, 0.0F};
                     default -> new float[] {walk, 0.0F, 0.08F + breathe, -walk, 0.0F, -0.08F - breathe, 0.08F, 0.0F, 0.0F, 0.0F, 0.0F};
                 };
             }

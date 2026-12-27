@@ -4,7 +4,7 @@ license="MIT"
 
 [[mods]]
 modId="dungeons"
-version="1.0.0"
+version="1.1.0"
 displayName="Dungeons"
 authors="itzelyar"
 description='''Big dungeons deep below old towers: fights, traps, puzzles, secret rooms and three bosses with their own weapons.'''

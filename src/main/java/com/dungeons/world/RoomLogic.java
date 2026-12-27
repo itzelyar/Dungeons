@@ -3,9 +3,9 @@ package com.dungeons.world;
 import com.dungeons.Config;
 import com.dungeons.Dungeons;
 import com.dungeons.entity.DungeonBoss;
-import com.dungeons.entity.DungeonGuard;
 import com.dungeons.entity.Fx;
 import com.dungeons.entity.Mimic;
+import com.dungeons.entity.RoomMob;
 import com.dungeons.world.Dungeon.Room;
 import com.dungeons.world.Dungeon.RoomType;
 import com.dungeons.world.Dungeon.Way;
@@ -190,7 +190,7 @@ final class RoomLogic {
     /** The chest of a room that was won. */
     private boolean win(ServerLevel level, Room room, List<ServerPlayer> players) {
         BlockPos pos = new BlockPos(room.x, this.d.floor, room.z);
-        DungeonBuilder.chest(level, pos, this.d.kind.id(), room.key);
+        DungeonBuilder.chest(level, pos, (room.type == RoomType.FIGHT ? "fight_" : "") + this.d.kind.id(), room.key);
         Vec3 c = this.center(room).add(0.0, 0.7, 0.0);
         level.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, c.x, c.y, c.z, 40, 0.4, 0.5, 0.4, 0.3);
         Fx.sound(level, c, SoundEvents.PLAYER_LEVELUP, 1.0F, 1.2F);
@@ -222,26 +222,28 @@ final class RoomLogic {
             if (r.time % 40 == 0) for (Mob m : left) if (m.getTarget() == null) m.setTarget(players.get(level.getRandom().nextInt(players.size())));
             return false;
         }
-        if (r.wave < 3) {
+        if (r.wave < WAVES) {
             r.pause = 25;
-            tell(players, Component.translatable("message.dungeons.wave", r.wave + 1, 3));
+            tell(players, Component.translatable(r.wave == WAVES - 1 ? "message.dungeons.last_wave" : "message.dungeons.wave", r.wave + 1, WAVES));
             return false;
         }
         this.close(level, room, false);
         return this.win(level, room, players);
     }
 
+    private static final int WAVES = 5;
+    private static final int[] WAVE_SIZE = {3, 4, 5, 6, 5};
+
     private void wave(ServerLevel level, Room room, int wave, List<ServerPlayer> players) {
         var random = level.getRandom();
-        int count = Math.max(1, (int) Math.round((3 + wave + players.size() - 1) * Config.MOBS.get()));
+        int count = Math.max(1, (int) Math.round((WAVE_SIZE[wave] + (players.size() - 1) * 2) * Config.MOBS.get()));
         List<EntityType<?>> types = this.d.kind.mobs();
+        int first = random.nextInt(types.size()); // one after the other, so there are always all three
         for (int i = 0; i < count; i++) {
-            Vec3 at = this.freePlace(level, room, players);
-            boolean guard = wave > 0 && i < wave;
-            Mob mob = this.spawn(level, guard ? Dungeons.GUARD.get() : types.get(random.nextInt(types.size())), at, players.get(random.nextInt(players.size())));
-            if (mob instanceof DungeonGuard g) g.setKind(this.d.kind);
+            Mob mob = this.spawn(level, types.get((first + i) % types.size()), this.freePlace(level, room, players), players.get(random.nextInt(players.size())));
+            if (wave == WAVES - 1 && i == 0 && mob instanceof RoomMob champion) champion.makeChampion();
         }
-        Fx.sound(level, this.center(room), SoundEvents.WITHER_SPAWN, 0.5F, 1.6F);
+        Fx.sound(level, this.center(room), SoundEvents.WITHER_SPAWN, 0.5F, wave == WAVES - 1 ? 1.0F : 1.6F);
     }
 
     /** A place on the floor that isn't right next to a player. */
@@ -607,7 +609,7 @@ final class RoomLogic {
         player.hurtServer(level, level.damageSources().magic(), Config.damage(4.0));
         Fx.sound(level, player.position(), SoundEvents.LIGHTNING_BOLT_IMPACT, 1.0F, 1.2F);
         player.sendOverlayMessage(Component.translatable("message.dungeons.wrong"));
-        if (this.mobs(level, room).size() < 6) for (int k = 0; k < 2; k++) this.spawn(level, this.d.kind.mobs().get(level.getRandom().nextInt(4)), this.freePlace(level, room, List.of(player)), player);
+        if (this.mobs(level, room).size() < 6) for (int k = 0; k < 2; k++) this.spawn(level, this.d.kind.mobs().get(level.getRandom().nextInt(3)), this.freePlace(level, room, List.of(player)), player);
     }
 
     /** Three key pieces call the boss again. */
