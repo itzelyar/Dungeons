@@ -1,0 +1,25 @@
+{
+  "parent": "dungeons:root",
+  "display": {
+    "icon": {
+      "id": "dungeons:frost_hammer"
+    },
+    "title": {
+      "translate": "advancement.dungeons.frozen.title"
+    },
+    "description": {
+      "translate": "advancement.dungeons.frozen.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

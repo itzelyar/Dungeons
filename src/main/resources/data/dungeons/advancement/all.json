@@ -1,0 +1,64 @@
+{
+  "parent": "dungeons:root",
+  "display": {
+    "icon": {
+      "id": "minecraft:netherite_sword"
+    },
+    "title": {
+      "translate": "advancement.dungeons.all.title"
+    },
+    "description": {
+      "translate": "advancement.dungeons.all.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "bone_scythe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "dungeons:bone_scythe"
+            ]
+          }
+        ]
+      }
+    },
+    "frost_hammer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "dungeons:frost_hammer"
+            ]
+          }
+        ]
+      }
+    },
+    "forge_gauntlet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "dungeons:forge_gauntlet"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "bone_scythe"
+    ],
+    [
+      "frost_hammer"
+    ],
+    [
+      "forge_gauntlet"
+    ]
+  ]
+}

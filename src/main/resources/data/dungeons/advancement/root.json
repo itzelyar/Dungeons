@@ -1,0 +1,25 @@
+{
+  "display": {
+    "icon": {
+      "id": "dungeons:key_piece"
+    },
+    "title": {
+      "translate": "advancement.dungeons.root.title"
+    },
+    "description": {
+      "translate": "advancement.dungeons.root.description"
+    },
+    "frame": "task",
+    "background": "minecraft:gui/advancements/backgrounds/adventure"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

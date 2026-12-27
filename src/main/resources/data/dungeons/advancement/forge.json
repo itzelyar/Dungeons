@@ -1,0 +1,25 @@
+{
+  "parent": "dungeons:root",
+  "display": {
+    "icon": {
+      "id": "dungeons:forge_gauntlet"
+    },
+    "title": {
+      "translate": "advancement.dungeons.forge.title"
+    },
+    "description": {
+      "translate": "advancement.dungeons.forge.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

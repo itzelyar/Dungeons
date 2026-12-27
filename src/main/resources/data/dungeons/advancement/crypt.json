@@ -1,0 +1,25 @@
+{
+  "parent": "dungeons:root",
+  "display": {
+    "icon": {
+      "id": "dungeons:bone_scythe"
+    },
+    "title": {
+      "translate": "advancement.dungeons.crypt.title"
+    },
+    "description": {
+      "translate": "advancement.dungeons.crypt.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}
